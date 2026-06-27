@@ -1,0 +1,97 @@
+{
+  "name": "trae-project",
+  "description": "TexProject 本地文档编辑与导出工作台",
+  "author": "TexProject",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "python -m uvicorn api.main:app --reload --port 8000",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "check": "tsc -b --noEmit",
+    "test": "vitest run",
+    "github:export": "node scripts/export-github-ready.mjs",
+    "desktop:dev": "electron .",
+    "desktop:build": "npm run build && electron-builder --dir",
+    "desktop:pack": "npm run build && electron-builder",
+    "desktop:ProgramPackages": "node scripts/package-programpackages.mjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.511.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.3.0",
+    "tailwind-merge": "^3.0.2",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@types/node": "^22.15.30",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.21",
+    "babel-plugin-react-dev-locator": "^1.0.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "eslint": "^9.25.0",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.30.1",
+    "vite": "^6.3.5",
+    "vite-plugin-trae-solo-badge": "^1.0.0",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.4"
+  },
+  "build": {
+    "appId": "ai.trae.texproject",
+    "productName": "TexProject",
+    "artifactName": "TexProject-${version}-${arch}.${ext}",
+    "copyright": "Copyright (c) 2026 TexProject",
+    "directories": {
+      "output": "desktop-dist",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "api/**/*",
+      "requirements.txt",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "api/**/*"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "icon": "build-resources/branding/icon.ico",
+      "publisherName": "TexProject",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TexProject",
+      "uninstallDisplayName": "TexProject",
+      "installerIcon": "build-resources/branding/icon.ico",
+      "uninstallerIcon": "build-resources/branding/icon.ico",
+      "installerHeaderIcon": "build-resources/branding/icon.ico",
+      "displayLanguageSelector": false
+    }
+  }
+}
