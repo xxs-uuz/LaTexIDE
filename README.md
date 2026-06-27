@@ -79,18 +79,6 @@ build-resources/     打包品牌资源
 ProgramPackages/     桌面发行产物输出目录
 ```
 
-## GitHub 上传建议
-
-建议只上传源码、文档、品牌资源和打包脚本，不上传以下内容：
-
-- `node_modules/`
-- `dist/`、`desktop-dist/`、`desktop-release/`、`ProgramPackages/`
-- `workspace/` 中的本地项目数据
-- `.tmp/`、`$tmp/`、`.pytest_cache/` 等临时文件
-- `build-resources/runtime/` 这类体积较大的本地运行时缓存
-
-如果需要生成一份适合上传 GitHub 的副本，可使用仓库中的导出脚本。
-
 ## 当前状态
 
 当前仓库已完成：
